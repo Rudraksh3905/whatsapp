@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whatsapp</title>
+    <link rel="stylesheet" href="whatsapp.css">
+</head>
+
+<body>
+    <div id="box">
+
+        <div id="left">
+            <ion-icon name="chatbox-ellipses-outline"></ion-icon>
+            <ion-icon name="call-outline"></ion-icon>
+            <ion-icon name="scan-circle-outline"></ion-icon>
+            <ion-icon name="chatbubbles-outline"></ion-icon>
+            <ion-icon name="people-outline"></ion-icon>
+            <hr>
+            <ion-icon name="archive-outline"></ion-icon>
+            <ion-icon name="sync-circle-outline"></ion-icon>
+            <div id="left-inner">
+                <ion-icon name="images-outline"></ion-icon>
+                <hr>
+                <ion-icon name="person-circle-outline"></ion-icon>
+            </div>
+        </div>
+        <div id="middle">
+            <div id="middle-header">
+                <h2>Chat</h2>
+                <div id="middle-icon">
+                    <ion-icon class="left-inner-icon" name="duplicate-outline"></ion-icon>
+                    <ion-icon class="left-inner-icon" name="menu-outline"></ion-icon>
+                </div>
+            </div>
+            <div id="search">
+                <ion-icon name="search-outline"></ion-icon>
+                <input oninput="set()" id="sb" type="text" placeholder=" Search or start  a new chat">
+            </div>
+            <div id="chat-list">
+                <div class="chat1">
+                    <div class="chat1-1"></div>
+                    <p>Chota Bheem</p>
+                </div>
+                <div class="chat2">
+                    <div class="chat2-2"></div>
+                    <p>Kalia</p>
+                </div>
+                <div class="chat3">
+                    <div class="chat3-3"></div>
+                    <p>Doremon</p>
+                </div>
+                <div class="chat4">
+                    <div class="chat4-4"></div>
+                    <p>Nobita</p>
+                </div>
+                <div class="chat5">
+                    <div class="chat5-5"></div>
+                    <p>Pikachu</p>
+                </div>
+                <div class="chat6">
+                    <div class="chat6-6"></div>
+                    <p>Ash</p>
+                </div>
+                <div class="chat7">
+                    <div class="chat7-7"></div>
+                    <p>Shinchan</p>
+                </div>
+                <div class="chat8">
+                    <div class="chat8-8"></div>
+                    <p>Hathori</p>
+                </div>
+                <div class="chat9">
+                    <div class="chat9-9"></div>
+                    <p>Sunio</p>
+                </div>
+                <div class="chat10">
+                    <div class="chat10-10"></div>
+                    <p>Gian</p>
+                </div>
+                <div class="chat11">
+                    <div class="chat11-11"></div>
+                    <p>Sukuna</p>
+                </div>
+                <div class="chat12">
+                    <div class="chat12-12"></div>
+                    <p>Yuji</p>
+                </div>
+                <div class="chat13">
+                    <div class="chat13-13"></div>
+                    <p>Naruto</p>
+                </div>
+                <div class="chat14">
+                    <div class="chat14-14"></div>
+                    <p>Hinata</p>
+                </div>
+                <div class="chat15">
+                    <div class="chat15-15"></div>
+                    <p>Eren</p>
+                </div>
+            </div>
+        </div>
+        <div id="right">
+            <div id="right-header">
+                <div class="chat-info">
+                    <div class="chat-right-img"></div>
+                    <div class="chat-details">
+                        <h3>Hinata</h3>
+                        <span>online</span>
+                    </div>
+                </div>
+                <div id="right-icons">
+                    <ion-icon name="videocam-outline"></ion-icon>
+                    <ion-icon name="call-outline"></ion-icon>
+                    <hr class="vertical-hr">
+                    <ion-icon name="search-outline"></ion-icon>
+                </div>
+            </div>
+            <div id="chat-window">
+            </div>
+
+            <div id="chat-input-container">
+                <ion-icon name="add-outline"></ion-icon>
+                <ion-icon name="happy-outline"></ion-icon>
+                <div id="message-box">
+                    <input type="text" placeholder="Type a message">
+                </div>
+                <ion-icon name="mic-outline"></ion-icon>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script>
+        function set() {
+            var sch = document.getElementById("sb").value.toLowerCase()
+            var chatList = document.getElementById("chat-list")
+            var chat = chatList.querySelectorAll(('#chat-list>div'))
+
+            var i = 0
+            while (i <= chat.length - 1) {
+
+                var nameElement = chat[i].getElementsByTagName("p")[0];
+
+                if (nameElement) {
+                    var nameText = nameElement.innerText.toLowerCase();
+                    if (nameText.includes(sch)) {
+                        chat[i].style.display = "flex"; // Show the chat
+                    }
+                    else {
+                        chat[i].style.display = "none"
+                    }
+                }
+                i = i + 1
+            }
+        }
+    </script>
+</body>
+
+</html>
